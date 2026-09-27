@@ -1,7 +1,8 @@
 const express = require("express");
 const { ERROR } = require("./utils/http.status");
 const app = express();
-
+const cors = require("cors");
+app.use(cors());
 const authRouter = require("./routes/auth.route");
 const categoryRouter = require("./routes/categories.route");
 const brandRouter = require("./routes/brands.route");
