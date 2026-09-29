@@ -18,6 +18,8 @@ const wishlistRouter = require("./routes/wishlist.route");
 const orderRouter = require("./routes/orders.route");
 const paymentRouter = require("./routes/payment.route");
 const blogRouter = require("./routes/blogs.route");
+const aboutRouter = require("./routes/about.route");
+const faqsRouter = require("./routes/faqs.route");
 
 module.exports = app;
 
@@ -39,6 +41,8 @@ app.use("/api/addresses", addressRouter);
 app.use("/api/wishlist", wishlistRouter);
 app.use("/api/orders", orderRouter);
 app.use("/api/blogs", blogRouter);
+app.use("/api/about", aboutRouter);
+app.use("/api/faqs", faqsRouter);
 app.use("/api", paymentRouter);
 
 //=============== UN FOUNDED ROUTES
