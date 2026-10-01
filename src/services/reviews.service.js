@@ -117,8 +117,11 @@ const updateReviewService = async (req) => {
   if (!review) {
     throw appError.createError(FAIL, "Review Not Found", 404);
   }
+console.log("Review User ID:", review.user.toString());
+console.log("Request User ID:", userId?.toString());
 
-  if (review.user.toString() !== userId) {
+if (!review.user.equals(userId)) {
+
     throw appError.createError(
       FAIL,
       "You Are Not Allowed To Update This Review",
@@ -159,10 +162,10 @@ const deleteReviewService = async (req) => {
     throw appError.createError(FAIL, "Review Not Found", 404);
   }
 
-  if (review.user.toString() !== userId) {
+if (review.user.toString() !== userId.toString()) {
     throw appError.createError(
       FAIL,
-      "You Are Not Allowed To Delete This Review",
+      "You Are Not Allowed To Update This Review",
       403,
     );
   }
