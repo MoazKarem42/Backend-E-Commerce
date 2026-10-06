@@ -11,8 +11,8 @@ const slugify = require("slugify");
 const getAllBrandsService = async (req) => {
   const params = req.query;
   const search = params.search;
-  const limit = params.limit || DEFAULT_PAGINATION.limit;
-  const page = params.page || DEFAULT_PAGINATION.page;
+  const limit = Number(params.limit) || DEFAULT_PAGINATION.limit;
+  const page = Number(params.page) || DEFAULT_PAGINATION.page;
   const skip = (page - 1) * limit;
 
   const filter = {};
@@ -23,11 +23,24 @@ const getAllBrandsService = async (req) => {
     };
   }
 
-  const brands = await Brand.find(filter, { __v: false })
-    .limit(limit)
-    .skip(skip);
+  const [totalBrands, brands] = await Promise.all([
+    Brand.countDocuments(filter),
+    Brand.find(filter, { __v: false })
+      .limit(limit)
+      .skip(skip),
+  ]);
 
-  return brands;
+  const totalPages = Math.ceil(totalBrands / limit);
+
+  return {
+    brands,
+    pagination: {
+      count: totalBrands,
+      page,
+      limit,
+      totalPages,
+    },
+  };
 };
 
 //================ VIEW BRAND SERVICE

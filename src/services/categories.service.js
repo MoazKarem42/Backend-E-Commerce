@@ -11,8 +11,8 @@ const { DEFAULT_PAGINATION } = require("../utils/constants");
 const getAllCategoriesService = async (req) => {
   const params = req.query;
   const search = params.search;
-  const limit = params.limit || DEFAULT_PAGINATION.limit;
-  const page = params.page || DEFAULT_PAGINATION.page;
+  const limit = Number(params.limit) || DEFAULT_PAGINATION.limit;
+  const page = Number(params.page) || DEFAULT_PAGINATION.page;
   const skip = (page - 1) * limit;
 
   const filter = {};
@@ -23,11 +23,24 @@ const getAllCategoriesService = async (req) => {
     };
   }
 
-  const categories = await Category.find(filter, { __v: false })
-    .limit(limit)
-    .skip(skip);
+  const [totalCategories, categories] = await Promise.all([
+    Category.countDocuments(filter),
+    Category.find(filter, { __v: false })
+      .limit(limit)
+      .skip(skip),
+  ]);
 
-  return categories;
+  const totalPages = Math.ceil(totalCategories / limit);
+
+  return {
+    categories,
+    pagination: {
+      count: totalCategories,
+      page,
+      limit,
+      totalPages,
+    },
+  };
 };
 
 //================ VIEW CATEGORY SERVICE

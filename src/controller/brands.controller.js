@@ -12,11 +12,12 @@ const {
 // ==========================
 
 const getBrandsController = asyncErrorWrapper(async (req, res) => {
-  const brands = await getAllBrandsService(req);
+  const { brands, pagination } = await getAllBrandsService(req);
 
   return res.json({
     status: SUCCESS,
     data: brands,
+    pagination,
   });
 });
 

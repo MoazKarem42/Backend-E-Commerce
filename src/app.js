@@ -20,8 +20,8 @@ const paymentRouter = require("./routes/payment.route");
 const blogRouter = require("./routes/blogs.route");
 const aboutRouter = require("./routes/about.route");
 const faqsRouter = require("./routes/faqs.route");
-
-module.exports = app;
+const contactRouter = require("./routes/contact.route");
+const settingsRouter = require("./routes/settings.route");
 
 //=============== ALL ROUTES
 
@@ -43,6 +43,10 @@ app.use("/api/orders", orderRouter);
 app.use("/api/blogs", blogRouter);
 app.use("/api/about", aboutRouter);
 app.use("/api/faqs", faqsRouter);
+app.use("/api/contact", contactRouter);
+app.use("/api/contacts", contactRouter);
+app.use("/api/settings", settingsRouter);
+app.use("/api/setting", settingsRouter);
 app.use("/api", paymentRouter);
 
 //=============== UN FOUNDED ROUTES
@@ -64,3 +68,5 @@ app.use((error, req, res, next) => {
     data: null,
   });
 });
+
+module.exports = app;

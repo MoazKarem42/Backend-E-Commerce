@@ -11,8 +11,8 @@ const slugify = require("slugify");
 const getAllSubCategoriesService = async (req) => {
   const params = req.query;
   const search = params.search;
-  const limit = params.limit || DEFAULT_PAGINATION.limit;
-  const page = params.page || DEFAULT_PAGINATION.page;
+  const limit = Number(params.limit) || DEFAULT_PAGINATION.limit;
+  const page = Number(params.page) || DEFAULT_PAGINATION.page;
   const skip = (page - 1) * limit;
 
   const filter = {};
@@ -30,11 +30,24 @@ const getAllSubCategoriesService = async (req) => {
     filter.category = params.category;
   }
 
-  const subCategories = await SubCategory.find(filter, { __v: false })
-    .limit(limit)
-    .skip(skip);
+  const [totalSubCategories, subCategories] = await Promise.all([
+    SubCategory.countDocuments(filter),
+    SubCategory.find(filter, { __v: false })
+      .limit(limit)
+      .skip(skip),
+  ]);
 
-  return subCategories;
+  const totalPages = Math.ceil(totalSubCategories / limit);
+
+  return {
+    subCategories,
+    pagination: {
+      count: totalSubCategories,
+      page,
+      limit,
+      totalPages,
+    },
+  };
 };
 
 //================ VIEW SUB CATEGORY SERVICE
