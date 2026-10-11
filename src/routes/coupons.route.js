@@ -24,7 +24,7 @@ router
   .route("/")
   .post(
     verifyTokenMiddleware,
-    allowedToMiddleware(ADMIN, MANAGER),
+    // allowedToMiddleware(ADMIN, MANAGER),
     createCouponValidator,
     validateMiddleware,
     createCouponController,
@@ -36,7 +36,7 @@ router
   .get(viewCouponController)
   .delete(
     verifyTokenMiddleware,
-    allowedToMiddleware(ADMIN, MANAGER),
+    // allowedToMiddleware(ADMIN, MANAGER),
     deleteCouponController,
   )
   .patch(
