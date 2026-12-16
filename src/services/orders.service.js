@@ -51,7 +51,7 @@ const createOrderService = async (req) => {
   }
 
   const totalOrderPrice =
-    (cart.totalPriceAfterDiscount || cart.totalCartPrice) +
+    (cart.totalPriceAfterDiscount ?? cart.totalCartPrice) +
     SHIPPING_PRICE +
     TAX_PRICE;
 

@@ -1,4 +1,5 @@
 const { Types } = require("mongoose");
+const slugify = require("slugify");
 const User = require("../models/users.model");
 const appError = require("../utils/app.error");
 const { FAIL } = require("../utils/http.status");

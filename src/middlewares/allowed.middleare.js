@@ -11,7 +11,7 @@ const allowedToMiddleware = (...roles) => {
         "Access Denied: Your User Role Does Not Have Permission",
         403,
       );
-      next(error);
+      return next(error);
     }
 
     next();

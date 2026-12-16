@@ -7,6 +7,7 @@ const {
 } = require("../controller/users.controller");
 
 const verifyTokenMiddleware = require("../middlewares/verify.token.middleware");
+const validateMiddleware = require("../middlewares/validator");
 
 const {
   updateUserInfoValidator,
@@ -26,6 +27,7 @@ router
     verifyTokenMiddleware,
     upload.single("profileImg"),
     updateUserInfoValidator,
+    validateMiddleware,
     updateProfileInfoController,
   );
 
@@ -34,6 +36,7 @@ router
   .patch(
     verifyTokenMiddleware,
     changePasswordValidator,
+    validateMiddleware,
     changePasswordController,
   );
 
