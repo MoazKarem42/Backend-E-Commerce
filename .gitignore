@@ -45,3 +45,6 @@ temp/
 
 # Cache
 .cache/
+
+# Test runtime artifacts
+tests/.tmp/
