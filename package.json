@@ -9,7 +9,7 @@
     "start": "node ./server.js",
     "test": "cross-env NODE_ENV=test jest",
     "test:unit": "cross-env NODE_ENV=test JEST_SUITE=unit jest --selectProjects unit",
-    "test:integration": "cross-env NODE_ENV=test JEST_SUITE=integration jest --selectProjects integration",
+    "test:integration": "cross-env NODE_ENV=test JEST_SUITE=integration jest --selectProjects integration --maxWorkers=2",
     "test:integration:serial": "cross-env NODE_ENV=test JEST_SUITE=integration jest --selectProjects integration --runInBand",
     "test:watch": "cross-env NODE_ENV=test JEST_SUITE=unit jest --selectProjects unit --watch",
     "test:coverage": "cross-env NODE_ENV=test jest --coverage",

@@ -71,7 +71,6 @@ module.exports = {
       displayName: "integration",
       testMatch: ["<rootDir>/tests/integration/**/*.test.js"],
       setupFilesAfterEnv: ["<rootDir>/tests/setup/integration.setup.js"],
-      maxWorkers: 2,
     },
   ],
 };
