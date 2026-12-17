@@ -1,5 +1,6 @@
 const ALLOWED_TEST_HOSTS = new Set(["127.0.0.1", "localhost", "::1"]);
 
+// check test env again ( should be test not production)
 const assertSafeTestEnvironment = () => {
   if (process.env.NODE_ENV !== "test") {
     throw new Error(
@@ -14,6 +15,7 @@ const assertSafeTestEnvironment = () => {
   }
 };
 
+// check db uri and db name again
 const assertSafeTestDbUri = (uri, dbName) => {
   if (!uri || typeof uri !== "string") {
     throw new Error("Unsafe test DB URI blocked: URI is missing or invalid.");
@@ -37,6 +39,7 @@ const assertSafeTestDbUri = (uri, dbName) => {
     throw new Error(`Unsafe test DB URI blocked: malformed URI (${uri}).`);
   }
 
+  //check hostname if local and ipv4 only 
   const hostname = parsed.hostname.replace(/^\[|\]$/g, "").toLowerCase();
   if (!ALLOWED_TEST_HOSTS.has(hostname)) {
     throw new Error(

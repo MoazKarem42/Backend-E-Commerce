@@ -18,7 +18,7 @@ jest.mock("cloudinary", () => ({
 }));
 
 afterEach(() => {
-  jest.useRealTimers();
+  jest.useRealTimers(); // important for jwt , otp ... 
 });
 
 afterAll(() => {

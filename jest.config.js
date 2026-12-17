@@ -1,6 +1,6 @@
 const sharedConfig = {
   testEnvironment: "node",
-  setupFiles: ["<rootDir>/tests/setup/env.setup.js"],
+  setupFiles: ["<rootDir>/tests/setup/env.setup.js"],//this will run before test files to prepare all setup setting 
   clearMocks: true,
   restoreMocks: true,
 };

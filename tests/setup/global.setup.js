@@ -16,7 +16,11 @@ module.exports = async () => {
   let managed = false;
 
   if (!uri) {
-    const mongod = await MongoMemoryServer.create();
+    const version = process.env.MONGOMS_VERSION || "7.0.14";
+    // run mongo memory server and get uri for use it in tests
+    const mongod = await MongoMemoryServer.create({
+      binary: { version },
+    });
     globalThis.__MONGOD__ = mongod;
     uri = mongod.getUri();
     managed = true;
